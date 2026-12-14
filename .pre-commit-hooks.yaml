@@ -1,0 +1,8 @@
+# pre-commit hook 정의 (형식: https://pre-commit.com/#new-hooks)
+# 예시:
+# - id: example-hook
+#   name: example-hook
+#   entry: hooks/example-hook.sh
+#   language: script
+#   files: \.example$
+[]
