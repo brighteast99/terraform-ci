@@ -4,9 +4,7 @@
 
 ## 목적
 
-<!-- 템플릿으로 저장소를 만든 뒤, 이 레포가 다루는 도메인에 맞게 아래 문단을 고칩니다. -->
-
-이 레포는 `<domain>` 작업에 재사용하는 GitHub Actions 부품(composite action, reusable workflow, pre-commit hook)을 제공합니다. 도메인과 무관한 공통 부품은 [common-ci](https://github.com/brighteast99/common-ci)를 사용하고, 이 레포에는 `<domain>`에 특화된 부품만 둡니다.
+이 레포는 Terraform 레포들이 재사용하는 GitHub Actions 부품(composite action, reusable workflow, pre-commit hook)을 제공합니다. 도메인과 무관한 공통 부품은 [common-ci](https://github.com/brighteast99/common-ci)를 사용하고, 이 레포에는 Terraform에 특화된 부품만 둡니다. 이 레포의 부품은 common-ci의 부품을 기반으로 동작합니다.
 
 소비 레포가 어떤 방식으로 참조할지는 정할 수 없으므로, 릴리스에 포함된 모든 내용은 공개 계약으로 취급합니다. 입력과 출력, 동작, 경로를 호환되지 않게 바꾸는 작업은 breaking change이므로 major 버전을 올려야 합니다.
 

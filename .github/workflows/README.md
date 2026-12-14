@@ -17,7 +17,7 @@
 ```yaml
 jobs:
   <name>:
-    uses: brighteast99/<repo>/.github/workflows/<name>.yml@v1
+    uses: brighteast99/terraform-ci/.github/workflows/<name>.yml@v1
 ```
 
 ### 입력
