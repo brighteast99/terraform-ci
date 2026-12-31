@@ -9,34 +9,34 @@ analyze: passed
 
 T-7을 제외한 작업은 로컬에서 끝낼 수 있습니다. T-7은 push와 PR 생성이 필요하므로 실행하기 전에 승인을 받습니다.
 
-- [ ] T-1 (D-1): PR 게이트 워크플로를 작성합니다.
+- [x] T-1 (D-1): PR 게이트 워크플로를 작성합니다.
   - 대상 파일: `.github/workflows/pr-gate.yml`
   - 완료 조건: 트리거, job 세 개, job별 권한, `concurrency`가 plan D-1과 같습니다.
   - 검증 방법:
     - 검사 결과를 조합한 결과 맵을 common-ci v1.0.0의 `check-needs` 본체에 넘기면, 두 검사가 모두 성공한 경우만 통과합니다(repo-ci AC-2).
     - `concurrency` 설정이 common-ci v1.0.0의 게이트와 같습니다(repo-ci AC-4).
   - 선행 작업: 없음
-- [ ] T-2 (D-2): main의 보안 검사 워크플로를 작성합니다.
+- [x] T-2 (D-2): main의 보안 검사 워크플로를 작성합니다.
   - 대상 파일: `.github/workflows/security-scan.yml`
   - 완료 조건: main의 `push`와 매주 월요일 00:37 UTC의 `schedule`로 실행되고, job의 step과 권한이 게이트의 `security-scan` job과 같습니다.
   - 검증 방법: 두 파일의 `security-scan` job을 비교하고, 일정을 plan D-2와 대조합니다(repo-ci AC-6, AC-7의 설정).
   - 선행 작업: T-1
-- [ ] T-3 (D-3): 이동 태그 갱신 워크플로를 작성합니다.
+- [x] T-3 (D-3): 이동 태그 갱신 워크플로를 작성합니다.
   - 대상 파일: `.github/workflows/release.yml`
   - 완료 조건: 트리거, 전달하는 변수와 시크릿, 권한이 plan D-3과 같습니다.
   - 검증 방법: 파일을 plan D-3과 대조하고, 호출하는 워크플로의 입력과 시크릿 이름을 common-ci v1.0.0의 정의와 대조합니다(repo-ci AC-12).
   - 선행 작업: 없음
-- [ ] T-4 (D-4): 개발용 훅을 설정합니다.
+- [x] T-4 (D-4): 개발용 훅을 설정합니다.
   - 대상 파일: `.pre-commit-config.yaml`
   - 완료 조건: common-ci `v1.0.0`의 훅 일곱 개를 재정의 없이 사용합니다.
   - 검증 방법: Linux의 임시 사본에 훅을 설치하고 전체 파일을 검사하면 통과합니다. warning 수준의 문제가 있는 스크립트와 가짜 시크릿이 있는 파일을 각각 커밋하면 커밋이 중단됩니다(repo-ci AC-8).
   - 선행 작업: T-1, T-2, T-3
-- [ ] T-5 (D-5): 자동 갱신을 설정합니다.
+- [x] T-5 (D-5): 자동 갱신을 설정합니다.
   - 대상 파일: `.github/dependabot.yml`
   - 완료 조건: `github-actions`와 `pre-commit` 항목에 `cooldown.default-days: 7`이 있습니다.
   - 검증 방법: `scripts/security-scan/scan.sh`에서 대기 기간에 대한 발견 항목이 없습니다(repo-ci AC-9의 설정).
   - 선행 작업: T-4
-- [ ] T-6 (D-6): 문서를 갱신하고 레포 전체를 로컬에서 검사합니다.
+- [x] T-6 (D-6): 문서를 갱신하고 레포 전체를 로컬에서 검사합니다.
   - 대상 파일: `AGENTS.md`
   - 완료 조건: `AGENTS.md`에 plan D-6의 표, 이 레포의 액션·워크플로·훅을 검증하는 테스트 job을 추가할 때의 규칙, 훅 설치 안내가 있고, 레포 전체의 검사가 통과합니다.
   - 검증 방법:
@@ -81,3 +81,20 @@ T-7을 제외한 작업은 로컬에서 끝낼 수 있습니다. T-7은 push와 
 - AC-4는 실행이 취소되는 것을 요구하지만, plan에 따라 설정을 대조하는 데까지만 확인합니다. 실제 취소는 PR에 커밋을 연달아 push하는 일이 생길 때 확인할 수 있습니다.
 
 ## 검수 결과
+
+로컬 검사는 Linux에서 common-ci v1.0.0의 스크립트로 실행했습니다.
+
+| AC | 결과 | 근거 |
+| --- | --- | --- |
+| repo-ci AC-1 | PR에서 확인 | T-7 참고 |
+| repo-ci AC-2 | 통과 | `pr-gate` job의 `needs`는 `[lint, security-scan]`이고 허용 목록이 없음. 결과 맵 일곱 개를 `check-needs` 본체로 판정하여 두 검사가 모두 `success`일 때만 통과하고, `failure`, `cancelled`, `skipped`가 하나라도 있으면 실패 |
+| repo-ci AC-3 | 통과 | `scripts/lint/all.sh`가 존재하지 않는 `concurrency` 키, SC2034(warning), 영어 오타를 각각 보고하고 실패. 위반을 넣지 않은 상태에서는 통과 |
+| repo-ci AC-4 | 설정만 확인 | `concurrency` 설정이 common-ci의 게이트와 같음. 이 레포에서 실행이 취소되는 것은 미확인 |
+| repo-ci AC-5 | 반영 후 확인 | "반영 후 확인" 절 참고 |
+| repo-ci AC-6 | 반영 후 확인 | "반영 후 확인" 절 참고 |
+| repo-ci AC-7 | 반영 후 확인 | 매주 월요일 00:37 UTC의 일정이 있음. 실행 결과는 "반영 후 확인" 절 참고 |
+| repo-ci AC-8 | 통과 | 임시 사본에 훅을 설치하고 전체 파일을 검사하여 통과. SC2034(warning)가 있는 스크립트와 GitHub 토큰 형식의 가짜 시크릿이 있는 파일은 커밋이 중단되고, 정상 문서는 커밋됨. macOS와 Windows는 미확인 |
+| repo-ci AC-9 | 설정 통과, 반영 후 확인 | `github-actions`와 `pre-commit` 항목이 있고, `scripts/security-scan/scan.sh`에서 대기 기간에 대한 발견 항목 없음. 갱신 PR은 "반영 후 확인" 절 참고 |
+| repo-ci AC-10 | 통과 | `scripts/security-scan/scan.sh`에서 zizmor와 poutine의 발견 항목 0건. 게이트에서 쓰기 권한이 있는 job은 `security-scan`과 `pr-gate`뿐임 |
+| repo-ci AC-11 | 반영 후 확인 | "반영 후 확인" 절 참고 |
+| repo-ci AC-12 | 통과 | 트리거는 `release`의 `released`뿐이고 최상위 권한은 `permissions: {}`. 전달하는 입력과 시크릿 이름이 common-ci v1.0.0의 `move-tags.yml` 정의와 같음 |
