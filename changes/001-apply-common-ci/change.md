@@ -1,8 +1,8 @@
 ---
 id: "001"
-status: draft
+status: approved
 specs: [repo-ci]
-clarify: draft
+clarify: approved
 ---
 
 # 001 common-ci의 검사와 훅 적용
@@ -77,5 +77,7 @@ CI는 common-ci의 이동 태그를 참조하여 새 검사 기준을 자동으�
 - **템플릿 레포(ci-template)**: 같은 설정을 템플릿에 넣는 작업은 다루지 않습니다.
 
 ## clarify
+
+모호한 점이 없었습니다.
 
 ## 의사결정
