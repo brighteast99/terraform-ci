@@ -1,0 +1,13 @@
+# 이 레포를 수정할 때 사용하는 개발용 훅
+repos:
+  - repo: https://github.com/brighteast99/common-ci
+    # 고정 태그 사용: pre-commit은 한 번 받은 태그를 다시 받지 않아 이동 태그의 갱신 미반영
+    rev: v1.0.0
+    hooks:
+      - id: yamllint
+      - id: shellcheck
+      - id: actionlint
+      - id: check-github-workflows
+      - id: check-github-actions
+      - id: typos
+      - id: gitleaks
