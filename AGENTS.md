@@ -29,6 +29,20 @@ reusable workflow, composite action, pre-commit hook을 추가하거나 동작�
 - **내부 composite action:** 외부에 공개할 목적이 아니라, 이 레포의 여러 reusable workflow에 반복되는 로직을 한곳에 모으기 위한 액션입니다. 이 레포의 워크플로와 액션은 내부 액션을 `$/`로 참조하므로, 항상 같은 커밋의 내부 액션을 실행합니다. 다만 외부 사용을 의도하지 않더라도 릴리스에 포함되어 소비 레포가 직접 참조할 수 있으므로, 공개 계약 원칙은 그대로 적용됩니다.
 - **루트 `README.md`:** 레포 소개와 전체 카탈로그(부품 목록과 한 줄 소개)만 담습니다. 상세한 사용법은 위 표의 매뉴얼에 작성하고, 카탈로그에서 링크합니다. 부품을 추가하거나 삭제하면 카탈로그도 함께 갱신합니다.
 
+### 이 레포 전용 CI
+
+다음 파일은 이 레포를 검사하고 릴리스하는 데만 사용합니다. 소비 레포에 제공하는 부품이 아니므로 카탈로그와 매뉴얼에 적지 않습니다.
+
+| 파일 | 역할 |
+| --- | --- |
+| `.github/workflows/pr-gate.yml` | PR에서 common-ci의 lint와 보안 검사를 실행하고 `pr-gate` job 하나로 결과를 판정합니다. |
+| `.github/workflows/security-scan.yml` | main에 커밋이 반영될 때와 매주 한 번 common-ci의 보안 검사를 실행합니다. |
+| `.github/workflows/release.yml` | 안정 GitHub Release를 발행하면 common-ci의 move-tags로 이동 태그를 갱신합니다. 전용 GitHub App의 자격 증명이 변수 `RELEASE_APP_CLIENT_ID`와 시크릿 `RELEASE_APP_PRIVATE_KEY`로 등록되어 있어야 합니다. |
+| `.pre-commit-config.yaml` | 이 레포를 수정할 때 사용하는 개발용 훅입니다. common-ci의 lint 훅과 시크릿 검사 훅을 실행합니다. |
+
+- 이 레포의 액션, 워크플로, 훅을 검증하는 테스트를 추가하면 그 테스트를 실행하는 job을 `pr-gate.yml`에 넣고, `pr-gate` job의 `needs`에도 추가합니다. `needs`에서 빠진 job은 실패해도 판정에 반영되지 않습니다.
+- 개발용 훅을 사용하려면 mise와 pre-commit을 설치하고, 레포를 클론할 때마다 `pre-commit install`을 한 번 실행합니다.
+
 ### 지원 파일
 
 부품이 공통으로 사용하는 도구 버전과 스크립트, 설정, 테스트는 다음 위치에 둡니다.

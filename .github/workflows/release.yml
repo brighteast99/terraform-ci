@@ -1,0 +1,18 @@
+name: Release
+
+# 안정 Release 발행 시 이동 태그 vX.Y와 vX 갱신
+# concurrency 미지정: 직렬 실행은 move-tags가 보장, 호출 쪽에 지정하면 대기 중인 갱신의 취소 유발
+
+on:
+  release:
+    types: [released]
+
+permissions: {}
+
+jobs:
+  move-tags:
+    uses: brighteast99/common-ci/.github/workflows/move-tags.yml@v1
+    with:
+      app-client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+    secrets:
+      app-private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}

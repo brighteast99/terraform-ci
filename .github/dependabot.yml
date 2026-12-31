@@ -8,6 +8,18 @@ updates:
       - /actions/internal/*
     schedule:
       interval: weekly
+    # 새 버전이 나온 뒤의 대기 기간: 배포 직후 발견되는 악성 버전 회피
+    # 보안 업데이트에는 대기 기간 미적용
+    cooldown:
+      default-days: 7
     groups:
       github-actions:
         patterns: ["*"]
+
+  # .pre-commit-config.yaml이 참조하는 개발용 훅의 버전 갱신: CI에서 @v1로 실행하는 검사와의 버전 차이 방지
+  - package-ecosystem: pre-commit
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
