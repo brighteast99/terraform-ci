@@ -1,7 +1,7 @@
 ---
 id: "001"
 change: ./change.md
-status: approved
+status: done
 ---
 
 # 001 common-ci의 검사와 훅 적용 구현 계획

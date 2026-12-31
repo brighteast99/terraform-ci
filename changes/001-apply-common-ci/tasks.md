@@ -1,7 +1,7 @@
 ---
 id: "001"
 plan: ./plan.md
-status: approved
+status: done
 analyze: passed
 ---
 
@@ -43,7 +43,7 @@ T-7을 제외한 작업은 로컬에서 끝낼 수 있습니다. T-7은 push와 
     - common-ci v1.0.0의 `scripts/lint/all.sh`가 통과합니다. 임시 사본에 존재하지 않는 `concurrency` 키, 셸 스크립트의 warning, 영어 오타를 각각 넣으면 실패합니다(repo-ci AC-3).
     - `scripts/security-scan/scan.sh`에 권한에 대한 발견 항목이 없고, 게이트에서 쓰기 권한이 있는 job은 `security-scan`과 `pr-gate`뿐입니다(repo-ci AC-10).
   - 선행 작업: T-1, T-2, T-3, T-4, T-5
-- [ ] T-7 (D-1): GitHub 호스트 러너에서 게이트를 확인합니다.
+- [x] T-7 (D-1): GitHub 호스트 러너에서 게이트를 확인합니다.
   - 대상: 이 변경의 PR
   - 완료 조건: PR에서 `lint`, `security-scan`, `pr-gate` job이 성공합니다.
   - 검증 방법: 이 변경의 PR 실행 결과를 확인합니다(repo-ci AC-1). push와 PR 생성은 실행하기 전에 각각 승인을 받습니다.
@@ -86,7 +86,7 @@ T-7을 제외한 작업은 로컬에서 끝낼 수 있습니다. T-7은 push와 
 
 | AC | 결과 | 근거 |
 | --- | --- | --- |
-| repo-ci AC-1 | PR에서 확인 | T-7 참고 |
+| repo-ci AC-1 | 통과 | 이 변경의 PR에서 `lint`, `security-scan`, `pr-gate` job이 성공하고 code scanning 알림이 없음 |
 | repo-ci AC-2 | 통과 | `pr-gate` job의 `needs`는 `[lint, security-scan]`이고 허용 목록이 없음. 결과 맵 일곱 개를 `check-needs` 본체로 판정하여 두 검사가 모두 `success`일 때만 통과하고, `failure`, `cancelled`, `skipped`가 하나라도 있으면 실패 |
 | repo-ci AC-3 | 통과 | `scripts/lint/all.sh`가 존재하지 않는 `concurrency` 키, SC2034(warning), 영어 오타를 각각 보고하고 실패. 위반을 넣지 않은 상태에서는 통과 |
 | repo-ci AC-4 | 설정만 확인 | `concurrency` 설정이 common-ci의 게이트와 같음. 이 레포에서 실행이 취소되는 것은 미확인 |
